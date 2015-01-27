@@ -1,6 +1,5 @@
 ## BinaryToFIX
-This command line application can read FIX messages from log files or packet captures (.pcap) and writes CSV containing a row per message with just the fields you want in each row. If the message does not have that field in then a blank is written. You need to have [[libpcap|http://www.tcpdump.org/]] installed for this to work.
-
+This command line application can read FIX messages from log files or packet captures (.pcap) and writes CSV containing a row per message with just the fields you want in each row. If the message does not have that field in then a blank is written. 
 ```
 usage: org.messageforge.fixutil.bin2fix.BinaryToFIX
 -appDict <arg>       Application dictionary
@@ -20,7 +19,8 @@ usage: org.messageforge.fixutil.bin2fix.BinaryToFIX
 
 ### Packet Capture Example
 
-Say we have a pcap file containing lots of traffic. We've recorded the capture with Wireshark, tcpdump or maybe a download from something like a Corvil appliance. We know there is a FIX session on port 3031 that contains order flow. Lets pull it out, decode it and see whats happening:
+Say we have a pcap file containing lots of traffic. We've recorded the capture with Wireshark, tcpdump or maybe a download from something like a Corvil appliance. We know there is a FIX session on port 3031 that contains order flow. Lets pull it out, decode it and see whats happening - you will need to have [[libpcap|http://www.tcpdump.org/]] installed for this to work.
+
 
 ```
 BinaryToFIX -in capture.pcap -out messages.csv 
