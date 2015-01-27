@@ -18,9 +18,9 @@ usage: org.messageforge.fixutil.bin2fix.BinaryToFIX
 -sessionDict <arg>   Session dictionary (or both if pre FIX5.0)
 ```
 
-### Example
+### Packet Capture Example
 
-Imagine we have a pcap file containing lots of traffic. We know there is a FIX session on port 3031 that contains order flow. Lets pull it out, decode it and see whats happening:
+Say we have a pcap file containing lots of traffic. We've recorded the capture with Wireshark, tcpdump or maybe a download from something like a Corvil appliance. We know there is a FIX session on port 3031 that contains order flow. Lets pull it out, decode it and see whats happening:
 
 ```
 BinaryToFIX -in capture.pcap -out messages.csv 
@@ -45,4 +45,6 @@ The results in the following CSV:
 
 For any message that has at least one of the fields set that we define we get a row containing the fields and values if they're set - if the field is not present we just get a blank. 
 
-As the input is a pcap file, there is a capture timestamp in microseconds. This allows the utility to give a latency between any `NewOrderSingle` or `OrderCancelReplaceRequest` and its corresponding `ExecutionReport` (correlated by `ClOrdID`).
+As the input is a pcap file, there is a capture timestamp in microseconds. This allows BinaryToFix to give a latency between any `NewOrderSingle` or `OrderCancelReplaceRequest` and its corresponding `ExecutionReport` (correlated by `ClOrdID`) - you get the latency on the row with the `ExecutionReport`
+
+
