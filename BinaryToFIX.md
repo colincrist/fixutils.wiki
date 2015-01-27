@@ -1,5 +1,5 @@
 ## BinaryToFIX
-This command line application can read FIX messages from log files or packet captures (.pcap) and writes CSV containing a row per message with just the fields you want in each row. If the message does not have that field in then a blank is written.
+This command line application can read FIX messages from log files or packet captures (.pcap) and writes CSV containing a row per message with just the fields you want in each row. If the message does not have that field in then a blank is written. You need to have [[libpcap|http://www.tcpdump.org/]] installed for this to work.
 
 ```
 usage: org.messageforge.fixutil.bin2fix.BinaryToFIX
@@ -45,6 +45,7 @@ The results in the following CSV:
 
 For any message that has at least one of the fields set that we define we get a row containing the fields and values if they're set - if the field is not present we just get a blank. 
 
-As the input is a pcap file, there is a capture timestamp in microseconds. This allows BinaryToFix to give a latency between any `NewOrderSingle` or `OrderCancelReplaceRequest` and its corresponding `ExecutionReport` (correlated by `ClOrdID`) - you get the latency on the row with the `ExecutionReport`
+As the input is a pcap file, there is a capture timestamp in microseconds. This allows BinaryToFIX to give a latency between any `NewOrderSingle` or `OrderCancelReplaceRequest` and its corresponding `ExecutionReport` (correlated by `ClOrdID`) - you get the latency on the row with the `ExecutionReport`
 
+The filter is a libpcap filter expression and its important that the filter matches a unique FIX TCP/IP stream as BinaryToFIX uses a simple way to deal with fragmented packets at the moment.
 
