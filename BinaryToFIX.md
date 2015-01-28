@@ -49,3 +49,11 @@ As the input is a pcap file, there is a capture timestamp in microseconds. This 
 
 The filter is a libpcap filter expression and its important that the filter matches a unique FIX TCP/IP stream as BinaryToFIX uses a simple way to deal with fragmented packets at the moment.
 
+### Log File Example
+
+Most FIX engines log messages to a file in their raw format and sometimes that file contains other logging between the messages. BinaryToFIX can search and extract FIX messages from logs files before using QuickFIX to parse and extract the fields you're interested in. Any non-FIX data in the logs is quietly ignored.
+
+```
+BinaryToFIX -in logfile.log -out messages.csv 
+            -fields MsgType,SenderCompID,TargetCompID,SecurityID,ClOrdID,OrderID,ExecType,ClRejReason,Text
+```
