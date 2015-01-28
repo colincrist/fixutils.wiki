@@ -63,3 +63,5 @@ The only difference in the output CSV is that as we don't have any capture times
 ### Building and Using
 
 You'll need a pcap library on the machine you run BinaryToFIX on - http://www.winpcap.org or http://www.tcpdump.org. The project has a simple ant `build.xml` file that builds the project in the `target` directory.
+
+The code includes Eclipse `.project` and `.classpath` files.
