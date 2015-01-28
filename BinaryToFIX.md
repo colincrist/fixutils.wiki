@@ -57,6 +57,9 @@ Most FIX engines log messages to a file in their raw format and sometimes that f
 BinaryToFIX -in logfile.log -out messages.csv 
             -fields MsgType,SenderCompID,TargetCompID,SecurityID,ClOrdID,OrderID,ExecType,ClRejReason,Text
 ```
+
+The only difference in the output CSV is that as we don't have any capture timestamps, no latency calculations can be made so those columns are missing from the output.
+
 ### Building and Using
 
 You'll need a pcap library on the machine you run BinaryToFIX on - http://www.winpcap.org or http://www.tcpdump.org. The project has a simple ant `build.xml` file that builds the project in the `target` directory.
