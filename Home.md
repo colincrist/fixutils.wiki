@@ -1,4 +1,4 @@
 
-Some handy tools when working with FIX
+Some FIX related tools.
 
 * [[BinaryToFIX]]
