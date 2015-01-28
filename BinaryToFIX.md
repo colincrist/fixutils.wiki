@@ -19,7 +19,7 @@ usage: org.messageforge.fixutil.bin2fix.BinaryToFIX
 
 ### Packet Capture Example
 
-Say we have a pcap file containing lots of traffic. We've recorded the capture with Wireshark, tcpdump or maybe a download from something like a Corvil appliance. We know there is a FIX session on port 3031 that contains order flow. Lets pull it out, decode it and see whats happening - you will need to have [[libpcap|http://www.tcpdump.org/]] installed for this to work.
+Say we have a pcap file containing lots of traffic. We've recorded the capture with tcpdump or maybe a download from something like a Corvil appliance. We know there is a FIX session on port 3031 that contains order flow. Lets pull it out, decode it and see whats happening - you will need to have [[libpcap|http://www.tcpdump.org/]] installed for this to work.
 
 
 ```
@@ -48,6 +48,8 @@ For any message that has at least one of the fields set that we define we get a 
 As the input is a pcap file, there is a capture timestamp in microseconds. This allows BinaryToFIX to give a latency between any `NewOrderSingle` or `OrderCancelReplaceRequest` and its corresponding `ExecutionReport` (correlated by `ClOrdID`) - you get the latency on the row with the `ExecutionReport`
 
 The filter is a libpcap filter expression and its important that the filter matches a unique FIX TCP/IP stream as BinaryToFIX uses a simple way to deal with fragmented packets at the moment.
+
+For the latency figures to be meaningful, one must ensure the capture was timely especially when dealing with a high throughput. A `tcpdump` on the local machine to the FIX engine may be better than nothing but it will affect the load on that machine and NIC. Better to offload the capture to a network sniffer or a dedicated machine with NIC designed for packet capture.
 
 ### Log File Example
 
